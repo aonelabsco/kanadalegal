@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanāda Legal | Advocates &amp; Solicitors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #1e2a3a;
+            --navy-deep: #141e2b;
+            --navy-light: #2a3a4e;
+            --gold: #c9a84c;
+            --gold-light: #dfc06a;
+            --gold-dark: #a8883a;
+            --cream: #f8f5ef;
+            --white: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --border: #e0dcd4;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'EB Garamond', 'Georgia', serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ===== DISCLAIMER OVERLAY ===== */
+        .disclaimer-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(14, 20, 30, 0.92);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+        .disclaimer-overlay.hidden { display: none; }
+        .disclaimer-box {
+            background: var(--navy-deep);
+            color: var(--cream);
+            max-width: 740px;
+            width: 90%;
+            padding: 48px 52px;
+            border: 1px solid var(--gold-dark);
+            border-radius: 2px;
+        }
+        .disclaimer-box h2 {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+        .disclaimer-box p {
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            color: #c8c4bc;
+        }
+        .disclaimer-box p:last-of-type { margin-bottom: 32px; }
+        .disclaimer-btn {
+            display: block;
+            margin-left: auto;
+            padding: 12px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-family: 'EB Garamond', serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .disclaimer-btn:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: var(--navy-deep);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            transition: all 0.3s;
+        }
+        nav.scrolled {
+            background: rgba(20, 30, 43, 0.97);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 80px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .nav-logo-icon {
+            width: 48px;
+            height: 48px;
+        }
+        .nav-logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2.5px;
+        }
+        /* Macron above A - CSS drawn line for reliable rendering */
+        .macron {
+            position: relative;
+            display: inline-block;
+        }
+        .macron::after {
+            content: '';
+            position: absolute;
+            top: 0.05em;
+            left: 15%;
+            width: 70%;
+            height: 0.07em;
+            background: currentColor;
+        }
+        .hero h1 .macron::after {
+            top: 0.08em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--cream);
+            font-size: 15px;
+            letter-spacing: 0.8px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(170deg, var(--navy-deep) 0%, var(--navy) 40%, var(--navy-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 40px;
+        }
+        .hero-logo {
+            width: 160px;
+            height: auto;
+            margin: 0 auto 40px;
+            filter: drop-shadow(0 4px 20px rgba(201, 168, 76, 0.3));
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 6px;
+            margin-bottom: 12px;
+        }
+        .hero .tagline {
+            font-size: 20px;
+            color: var(--cream);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+        .hero .intro {
+            max-width: 640px;
+            margin: 0 auto 48px;
+            font-size: 18px;
+            color: #a8a4a0;
+            line-height: 1.8;
+        }
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 40px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 40px; }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 640px;
+            line-height: 1.8;
+            margin-bottom: 56px;
+        }
+        .gold-line {
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background: var(--cream);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: start;
+        }
+        .about-text p {
+            font-size: 16.5px;
+            line-height: 1.85;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .stat-box {
+            padding: 28px;
+            background: var(--white);
+            border-left: 3px solid var(--gold);
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SERVICES ===== */
+        #services { background: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .service-card {
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 3px;
+            background: var(--gold);
+            transition: width 0.4s;
+        }
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+        .service-card:hover::before { width: 100%; }
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+        .service-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== INDUSTRIES ===== */
+        #industries { background: var(--navy-deep); color: var(--cream); }
+        #industries .section-title { color: var(--gold); }
+        #industries .section-subtitle { color: #a8a4a0; }
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .industry-item {
+            padding: 32px 24px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .industry-item:hover {
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+        .industry-item .ind-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .industry-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== TEAM ===== */
+        #team { background: var(--cream); }
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        .team-card {
+            background: var(--white);
+            padding: 48px 40px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .team-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+        }
+        .team-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            border: 3px solid var(--gold);
+            overflow: hidden;
+        }
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .team-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .team-card .title {
+            font-size: 15px;
+            color: var(--gold-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .team-card p {
+            font-size: 15.5px;
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: left;
+        }
+        .team-card .qualifications {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ===== BLOG ===== */
+        #blog { background: var(--white); }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+        }
+        .blog-card {
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+        .blog-card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .blog-card-img span {
+            color: var(--white);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: rgba(20, 30, 43, 0.7);
+            padding: 6px 12px;
+            border-radius: 2px;
+        }
+        .blog-card-body {
+            padding: 28px;
+        }
+        .blog-card-body .date {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .blog-card-body h3 {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .blog-card-body p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== CONTACT ===== */
+        #contact { background: var(--cream); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 64px;
+            text-align: center;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-info h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+        .contact-detail {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .contact-detail .icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 0;
+        }
+        .contact-detail .info h4 {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 6px;
+        }
+        .contact-detail .info p {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy-deep);
+            color: #8a8680;
+            padding: 48px 40px 32px;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            font-size: 20px;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 28px;
+            list-style: none;
+        }
+        .footer-links a {
+            color: #8a8680;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-disclaimer {
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #6b6560;
+        }
+        .footer-copy {
+            font-size: 13px;
+            color: #5a5550;
+            padding-top: 20px;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; left: 0; right: 0;
+                background: var(--navy-deep);
+                padding: 24px 40px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(201,168,76,0.2);
+            }
+            .hero h1 { font-size: 36px; letter-spacing: 3px; }
+            .hero .tagline { font-size: 16px; letter-spacing: 2px; }
+            .about-grid,
+            .contact-grid,
+            .team-grid { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .industries-grid { grid-template-columns: 1fr 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            section { padding: 72px 24px; }
+        }
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .industries-grid { grid-template-columns: 1fr 1fr; }
+            .hero h1 { font-size: 28px; }
+            .disclaimer-box { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== DISCLAIMER POPUP ===== -->
+<div class="disclaimer-overlay" id="disclaimerOverlay">
+    <div class="disclaimer-box">
+        <h2>Disclaimer</h2>
+        <p>The content on this website is for informational purposes only and does not constitute legal advice. Kanāda Legal makes no representations or warranties, express or implied, regarding the accuracy or completeness of the information provided. Accessing this website or communicating through it does not create an attorney-client relationship between the user and Kanāda Legal.</p>
+        <p>We recommend that you seek professional legal advice for your situation before making any legal decisions. Any transmission of information from this site is not intended to, and does not, create a solicitor-client relationship. Visitors to this website should not act upon the information without a licensed attorney.</p>
+        <p>Kanāda Legal disclaims any liability for actions taken or not taken based on the content of this site. Please note that the transmission of information via the Internet is not completely secure, and we cannot guarantee the security of any communication sent through this site. By using this website, you agree to these terms and conditions.</p>
+        <p>This website is not for solicitation; it is for informational purposes only. For any specific legal inquiries, please contact our office directly.</p>
+        <button class="disclaimer-btn" onclick="document.getElementById('disclaimerOverlay').classList.add('hidden')">I Agree</button>
+    </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="mainNav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <span class="nav-logo-text">KAN<span class="macron">A</span>DA LEGAL</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-divider"></div>
+        <h1>KAN<span class="macron">A</span>DA LEGAL</h1>
+        <p class="tagline">Advocates &amp; Solicitors</p>
+        <p class="intro">A full-fledged law firm in Bengaluru providing holistic, inclusive, and all-round legal advice, recourse, dispute resolution, and remedy.</p>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="gold-line"></div>
+                <p class="section-label">About the Firm</p>
+                <h2 class="section-title">Built on Principle,<br>Driven by Results</h2>
+                <p>Kanāda Legal is a full-fledged law firm with its office in Bangalore. Our team works seamlessly across practice areas, supporting and assisting our clients with transactional, advisory, regulatory, and dispute resolution matters.</p>
+                <p>We specialise in Civil Litigation; Corporate Litigation; Family Laws; Drafting &amp; Advising on Conveyance of Property; Contract Management and Review; Recovery &amp; SARFAESI Proceedings; Criminal Litigation and Defence, among other fields.</p>
+                <p>Kanāda Legal is equipped with a team of dedicated law professionals to provide its clients holistic, inclusive, and all-round legal advice, recourse, and remedy. Every matter receives the personal attention of senior counsel, ensuring that strategy, communication, and execution remain at the highest standard.</p>
+            </div>
+            <div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Industries Served</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Courts &amp; Tribunals</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Partner-Led Service</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Client Accessibility</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+    <div class="section-inner">
+        <div class="gold-line"></div>
+        <p class="section-label">Practice Areas</p>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">We offer comprehensive legal services tailored to the unique needs of each client, combining litigation expertise with strategic advisory.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">&#9878;</span>
+                <h3>Civil &amp; Commercial Litigation</h3>
+                <p>Representation before the High Court of Karnataka, District Courts, and various tribunals. We handle civil disputes, commercial litigation, and constitutional matters with a results-oriented approach.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9879;</span>
+                <h3>Corporate Litigation &amp; Advisory</h3>
+                <p>Comprehensive corporate legal services including mergers and acquisitions, shareholder disputes, regulatory compliance, and company law matters before the NCLT and NCLAT.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9881;</span>
+                <h3>Insolvency &amp; Recovery</h3>
+                <p>Advisory and representation under the Insolvency and Bankruptcy Code, 2016, and SARFAESI Act proceedings. We act for resolution professionals, creditors, and corporate debtors in CIRP, liquidation, and debt recovery matters.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9873;</span>
+                <h3>Property &amp; Conveyancing</h3>
+                <p>Drafting and advising on conveyance of property, title verification, development agreements, RERA compliance, landlord-tenant disputes, land acquisition, and land use litigation across Karnataka.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9874;</span>
+                <h3>Contract Management &amp; Review</h3>
+                <p>Drafting, reviewing, and negotiating commercial contracts, service agreements, NDAs, employment contracts, and bespoke legal documents tailored to your specific business needs.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9872;</span>
+                <h3>Family Law &amp; Criminal Defence</h3>
+                <p>Representing clients in family law disputes, matrimonial matters, and criminal litigation and defence. We also handle arbitration proceedings and alternative dispute resolution.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== INDUSTRIES ===== -->
+<section id="industries">
+    <div class="section-inner">
+        <div class="gold-line"></div>
+        <p class="section-label">Sectors We Serve</p>
+        <h2 class="section-title">Industries</h2>
+        <p class="section-subtitle">Our practice spans a diverse range of industries, enabling us to bring sector-specific insight to every engagement.</p>
+
+        <div class="industries-grid">
+            <div class="industry-item">
+                <span class="ind-icon">&#127965;</span>
+                <h4>Real Estate &amp; Construction</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#127979;</span>
+                <h4>Manufacturing &amp; Industrial</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#9992;</span>
+                <h4>Airlines &amp; Aviation</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#127970;</span>
+                <h4>Banking &amp; Finance</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#127979;</span>
+                <h4>Education &amp; Training</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#128187;</span>
+                <h4>Technology &amp; IT</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#127793;</span>
+                <h4>Agriculture &amp; Allied Industries</h4>
+            </div>
+            <div class="industry-item">
+                <span class="ind-icon">&#9830;</span>
+                <h4>Mining &amp; Natural Resources</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team">
+    <div class="section-inner">
+        <div class="gold-line"></div>
+        <p class="section-label">Our People</p>
+        <h2 class="section-title">The Team</h2>
+        <p class="section-subtitle">Our team brings together experienced advocates with deep expertise across practice areas, committed to delivering exceptional results for every client.</p>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo">AJ</div>
+                <h3>Adith Jahgirdar</h3>
+                <span class="title">Managing Partner</span>
+                <p>Adith is an advocate in Bangalore, practising before the High Court of Karnataka and civil courts. He primarily deals in civil litigation, corporate and commercial litigation, and insolvency law, and brings over five years of litigation experience to the firm.</p>
+                <p style="margin-top: 12px;">Practising since May 2019, Adith previously served as an Associate at A &amp; Y Partners, Advocates &amp; Solicitors, where he practised in civil, consumer, and company litigation, and at Ashira Law. His interests span corporate litigation, insolvency law, arbitration, mining laws, land acquisition, and land use litigation.</p>
+                <p class="qualifications">LL.B., Christ University, Bangalore (2014&ndash;2019) &middot; Enrolled with the Bar Council of Karnataka</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo">AS</div>
+                <h3>Abhishek Sriram</h3>
+                <span class="title">Partner</span>
+                <p>Abhishek is an advocate practising before the High Court of Karnataka, the National Company Law Tribunal (NCLT), and various district and civil courts across Karnataka. He primarily deals in civil litigation, corporate and commercial litigation, and insolvency law.</p>
+                <p style="margin-top: 12px;">Practising since 2022, his interests lie in corporate litigation, insolvency law, arbitration, civil litigation, mining laws, land acquisition, and land use litigation. Prior to founding Kanāda Legal, he served as an Associate at Chambers of Prabhuling K. Navadgi, Sr. Adv. and at Chambers of Rohan Kothari.</p>
+                <p class="qualifications">LL.B., Christ University, Bangalore (2017&ndash;2022) &middot; Enrolled with the Bar Council of Karnataka</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section id="blog">
+    <div class="section-inner">
+        <div class="gold-line"></div>
+        <p class="section-label">Insights</p>
+        <h2 class="section-title">From the Blog</h2>
+        <p class="section-subtitle">Legal updates, analysis, and perspectives from our team on matters affecting businesses and individuals.</p>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-card-img" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80');"><span>Insolvency</span></div>
+                <div class="blog-card-body">
+                    <span class="date">Coming Soon</span>
+                    <h3>Understanding the CIRP Process Under the IBC, 2016</h3>
+                    <p>A practical overview of the Corporate Insolvency Resolution Process and what stakeholders should expect at each stage.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-img" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80');"><span>Corporate</span></div>
+                <div class="blog-card-body">
+                    <span class="date">Coming Soon</span>
+                    <h3>Key Considerations for M&amp;A Transactions in India</h3>
+                    <p>Essential due diligence steps and regulatory requirements when navigating mergers and acquisitions in the Indian market.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80');"><span>Real Estate</span></div>
+                <div class="blog-card-body">
+                    <span class="date">Coming Soon</span>
+                    <h3>RERA Compliance: What Developers and Buyers Need to Know</h3>
+                    <p>An analysis of the Real Estate (Regulation and Development) Act and its implications for property transactions in Karnataka.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="gold-line" style="margin-left: auto; margin-right: auto;"></div>
+                <p class="section-label">Get in Touch</p>
+                <h2 class="section-title">Contact Us</h2>
+                <p style="font-size: 16px; color: var(--text-light); margin-bottom: 40px; line-height: 1.8; display: inline-block; max-width: 600px;">
+                    For inquiries or to discuss how we can assist you with your legal needs, please contact our office using the information below.
+                </p>
+
+                <div class="contact-detail">
+                    <span class="icon">&#128205;</span>
+                    <div class="info">
+                        <h4>Office</h4>
+                        <p>Bengaluru, Karnataka, India</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="icon">&#128222;</span>
+                    <div class="info">
+                        <h4>Phone</h4>
+                        <p>+91 97402 31799</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">KAN<span class="macron">A</span>DA LEGAL</div>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-disclaimer">This website is for informational purposes only and does not constitute legal advice or create an attorney-client relationship. For specific legal inquiries, please contact our office directly.</p>
+        <p class="footer-copy">&copy; 2026 Kanāda Legal, Advocates &amp; Solicitors. All rights reserved. &middot; Bengaluru, Karnataka, India</p>
+    </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Smooth scroll for nav links & close mobile menu
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+</script>
+</body>
+</html>
